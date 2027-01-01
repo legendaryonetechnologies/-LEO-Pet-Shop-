@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-cream: #fffcf8;
+  --color-surface: #ffffff;
+  --color-ink: #1b2e28;
+  --color-muted: #4b6159;
+
+  --color-pine: #1f4d3f;
+  --color-pine-deep: #15352b;
+  --color-pine-soft: #2e6b58;
+  --color-pine-wash: #e8f1ed;
+
+  --color-peach: #f29d79;
+  --color-peach-deep: #b8532c;
+  --color-peach-soft: #fdebe2;
+  --color-peach-tint: #fff6f1;
+
+  --color-sky: #7ec0e0;
+  --color-sky-deep: #1f6b8e;
+  --color-sky-soft: #e6f4fb;
+
+  --radius-card: 1.5rem;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-pine);
+    outline-offset: 3px;
+  }
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 56rem);
+  max-height: 92vh;
+  width: 100%;
+}
+
+dialog::backdrop {
+  background: rgba(21, 53, 43, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Playful organic decorative blobs (aria-hidden) */
+.shape-hero-peach {
+  border-radius: 62% 38% 46% 54% / 55% 48% 52% 45%;
+}
+
+.shape-hero-sky {
+  border-radius: 44% 56% 60% 40% / 42% 58% 42% 58%;
+}
+
+/* Modern <details> FAQ accordion */
+.faq-accordion details {
+  border-bottom: 1px solid rgba(31, 77, 63, 0.14);
+}
+
+.faq-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 1.15rem 0.25rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  transition: color 0.15s ease;
+}
+
+.faq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--color-peach-soft);
+  color: var(--color-pine);
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.faq-accordion details[open] > summary::before {
+  content: "−";
+  background-color: var(--color-pine);
+  color: #ffffff;
+}
+
+.faq-accordion summary:hover {
+  color: var(--color-pine);
+}
+
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Validation after user interaction */
+.leo-field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b42318;
+  background-color: #fef3f2;
+}
+
+.leo-field-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #1f6b4f;
+}
+
+.leo-field-input:is(:user-invalid, .user-invalid-fallback) + .leo-error-msg {
+  display: flex;
+}
+
+.leo-error-msg {
+  display: none;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  color: #9e1c12;
+  font-weight: 500;
+}
+
+/* Visually hidden live region utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Gentle section subtle lift */
+.leo-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .leo-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.brand-logo-badge {
+  background: radial-gradient(circle at 30% 25%, #16242b 0%, #050809 75%);
+  box-shadow: 0 2px 8px rgba(21, 53, 43, 0.22);
+}
